@@ -1,0 +1,43 @@
+{
+  "name": "framework-router",
+  "version": "1.0.0",
+  "description": "Smart routing system that recommends the best AI development framework (BMAD-METHOD, Superpowers, OpenSpec, PaperClip) based on task description",
+  "type": "module",
+  "main": "framework_router.js",
+  "bin": {
+    "framework-router": "framework_router.js"
+  },
+  "scripts": {
+    "start": "node framework_router.js",
+    "test": "node --test",
+    "route": "node framework_router.js"
+  },
+  "keywords": [
+    "framework",
+    "router",
+    "ai",
+    "development",
+    "bmad-method",
+    "superpowers",
+    "openspec",
+    "paperclip",
+    "claude"
+  ],
+  "author": "Gabi Pardo de Andrade Aljure",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.27.0"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gabi/framework-router.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gabi/framework-router/issues"
+  },
+  "homepage": "https://github.com/gabi/framework-router#readme"
+}

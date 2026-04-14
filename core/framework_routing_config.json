@@ -1,0 +1,239 @@
+{
+  "frameworks": {
+    "BMAD_METHOD": {
+      "name": "BMAD-METHOD",
+      "url": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "stars": "42.1k",
+      "scoring_factors": {
+        "complex_architecture": 40,
+        "multi_domain": 35,
+        "full_lifecycle": 30,
+        "large_team": 25,
+        "domain_agents_needed": 25,
+        "party_mode": 20,
+        "uncertainty_next_step": 15
+      },
+      "tags": [
+        "enterprise",
+        "architecture",
+        "planning",
+        "domain",
+        "lifecycle",
+        "complexity",
+        "scale"
+      ],
+      "compatible_tools": {
+        "SWAMP": {
+          "name": "SWAMP",
+          "url": "https://github.com/systeminit/swamp",
+          "use_when": "Infrastructure automation, operational workflows, system management",
+          "example": "Build operational layer: model infrastructure, define workflows, run audits",
+          "integration_pattern": "BMAD for architecture → SWAMP for operational automation"
+        }
+      }
+    },
+    "SUPERPOWERS": {
+      "name": "Superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "stars": "150k",
+      "scoring_factors": {
+        "feature_development": 40,
+        "tdd_required": 35,
+        "design_first": 30,
+        "code_quality_critical": 25,
+        "subagent_review": 25,
+        "parallel_branches": 20,
+        "design_validation": 20
+      },
+      "tags": [
+        "design",
+        "feature",
+        "tdd",
+        "testing",
+        "code quality",
+        "review",
+        "git",
+        "subagent"
+      ],
+      "compatible_tools": {
+        "SWAMP": {
+          "name": "SWAMP",
+          "url": "https://github.com/systeminit/swamp",
+          "use_when": "Feature depends on infrastructure/system operations (e.g., EC2 management UI)",
+          "example": "Build feature that queries cloud resources: spec → design → SWAMP models for infrastructure",
+          "integration_pattern": "Superpowers for feature development → SWAMP for system integration"
+        }
+      }
+    },
+    "OPENSPEC": {
+      "name": "OpenSpec",
+      "url": "https://github.com/Fission-AI/OpenSpec/",
+      "stars": "37.7k",
+      "scoring_factors": {
+        "spec_clarity_needed": 35,
+        "lightweight_process": 30,
+        "multi_tool_environment": 30,
+        "brownfield_greenfield_mix": 20,
+        "iterative_spec": 20,
+        "artifact_driven": 15,
+        "spec_first_approach": 25
+      },
+      "tags": [
+        "spec",
+        "proposal",
+        "specification",
+        "sdd",
+        "lightweight",
+        "dashboard",
+        "change"
+      ],
+      "compatible_tools": {
+        "SWAMP": {
+          "name": "SWAMP",
+          "url": "https://github.com/systeminit/swamp",
+          "use_when": "Spec includes operational automation (workflows, infrastructure, system management)",
+          "example": "Spec for DNS audit workflow: proposal → specs → design → SWAMP models/definitions",
+          "integration_pattern": "OpenSpec for requirements clarity → SWAMP for execution models"
+        }
+      }
+    },
+    "PAPERCLIP": {
+      "name": "PaperClip",
+      "url": "https://github.com/paperclipai/paperclip",
+      "stars": "46.6k",
+      "scoring_factors": {
+        "multi_agent": 50,
+        "autonomous_execution": 45,
+        "cost_control_needed": 35,
+        "governance_required": 30,
+        "budget_enforcement": 30,
+        "org_chart_needed": 25,
+        "24_7_runtime": 40,
+        "portfolio_management": 20
+      },
+      "tags": [
+        "multi-agent",
+        "orchestration",
+        "autonomous",
+        "budget",
+        "governance",
+        "company",
+        "heartbeat",
+        "portfolio",
+        "24/7"
+      ],
+      "compatible_tools": {
+        "SWAMP": {
+          "name": "SWAMP",
+          "url": "https://github.com/systeminit/swamp",
+          "use_when": "Multi-agent company needs operational automation (infrastructure, systems, workflows)",
+          "example": "Autonomous DevOps team: PaperClip orchestrates agents → SWAMP models/workflows for infrastructure",
+          "integration_pattern": "PaperClip for org orchestration + agent coordination → SWAMP for operational execution"
+        }
+      }
+    }
+  },
+  "routing_thresholds": {
+    "high_confidence": 75,
+    "moderate_confidence": 50,
+    "low_confidence": 0
+  },
+  "decision_flow": {
+    "rule_based": [
+      {
+        "condition": "multi_agent_count >= 3",
+        "framework": "PAPERCLIP",
+        "boost": 50,
+        "reason": "Three or more autonomous agents = orchestration needed"
+      },
+      {
+        "condition": "feature_branch && design_validation && tdd",
+        "framework": "SUPERPOWERS",
+        "boost": 40,
+        "reason": "Feature + design + tests = Superpowers specialty"
+      },
+      {
+        "condition": "spec_first && lightweight && multi_tool",
+        "framework": "OPENSPEC",
+        "boost": 35,
+        "reason": "Spec-driven + multi-tool = OpenSpec ideal case"
+      },
+      {
+        "condition": "enterprise_scale && architecture_heavy && full_lifecycle",
+        "framework": "BMAD_METHOD",
+        "boost": 45,
+        "reason": "Enterprise + architecture + lifecycle = BMAD strength"
+      }
+    ],
+    "conflict_resolution": {
+      "BMAD_vs_SUPERPOWERS": "If enterprise_scale > 1, choose BMAD; else SUPERPOWERS",
+      "OPENSPEC_vs_SUPERPOWERS": "If spec_driven > design_first, choose OPENSPEC; else SUPERPOWERS",
+      "PAPERCLIP_vs_others": "If multi_agent_count >= 2, PAPERCLIP always wins"
+    }
+  },
+  "user_interaction_model": {
+    "high_confidence_flow": {
+      "confidence": ">= 75%",
+      "action": "AUTO_SELECT",
+      "display": [
+        "✨ RECOMMENDED: {framework_name}",
+        "Confidence: {confidence}%",
+        "Repository: {url}",
+        "Next: {next_step}"
+      ]
+    },
+    "moderate_confidence_flow": {
+      "confidence": "50-74%",
+      "action": "OFFER_CHOICES",
+      "display": [
+        "★ Top Pick: {framework_name} ({confidence}%)",
+        "Other strong options:",
+        "• {alt1_name} ({alt1_score}%)",
+        "• {alt2_name} ({alt2_score}%)",
+        "Pick one or I'll go with {framework_name}?"
+      ]
+    },
+    "low_confidence_flow": {
+      "confidence": "< 50%",
+      "action": "SHOW_ALL_SCORES",
+      "display": [
+        "Unclear best fit—all options scored similarly:",
+        "{all_scores_table}",
+        "Which resonates most with your workflow?",
+        "Or describe more details for better routing"
+      ]
+    }
+  },
+  "cli_usage": {
+    "node": "node framework_router.js 'your task description'",
+    "example": "node framework_router.js 'Build a dark mode toggle with TDD and design review'",
+    "output": [
+      "Analysis of task",
+      "Scores for all 4 frameworks (0-100)",
+      "Recommendation with confidence %",
+      "Framework details (strengths, best_for)",
+      "Next step"
+    ]
+  },
+  "cowork_integration": {
+    "step_1": "User creates new session in Cowork",
+    "step_2": "Pastes task description",
+    "step_3": "Claude analyzes and recommends framework",
+    "step_4": "User confirms or picks alternative",
+    "step_5": "Initialize framework with skeleton + first step"
+  },
+  "claude_code_integration": {
+    "step_1": "User starts fresh chat in Claude Code CLI",
+    "step_2": "Describes task/idea",
+    "step_3": "System prompt triggers framework routing",
+    "step_4": "Recommendation shown with confidence",
+    "step_5": "Framework activated if confirmed"
+  },
+  "metadata": {
+    "version": "1.0",
+    "created": "2026-04-13",
+    "author": "Gabi",
+    "frameworks_covered": 4,
+    "routing_strategy": "Confidence-based with scoring matrix"
+  }
+}
